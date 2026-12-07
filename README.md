@@ -69,6 +69,16 @@ makepkg --cleanbuild --install
 sudo pacman -Rns omarchy-activity-monitor-power-helper   # to remove it later
 ```
 
+## ARM (aarch64)
+
+The bundled `activity-sampler` is built for x86-64. On an aarch64 machine, such as Asahi Linux on Apple silicon, rebuild it from source in the plugin directory:
+
+```bash
+make -B activity-sampler
+```
+
+The optional power helper package stays x86-64 only, because RAPL energy counters exist only on Intel and AMD CPUs.
+
 ## Test
 
 ```bash
